@@ -5,14 +5,20 @@ import { generateMovementExcel } from "./movementExcelGenerator.js";
 import emailService from "./emailService.js";
 import { MOVEMENT_REPORT_EMAILS, SHERRIZON_SERVICE_EMAILS } from "../config/department.js";
 export const generateAndSendMovementReports = async () => {
-    const today = new Date().toISOString().split('T')[0]
-    const prettyDate = new Date().toLocaleDateString('ru-RU')
+
+    const now = new Date()
+    const end = new Date(now)
+    end.setHours(15, 0, 0, 0)
+    const start = new Date(end)
+    start.setDate(start.getDate() - 1)
+
+    const prettyDate = `${start.toLocaleDateString('ru-RU')} 15:00 - ${end.toLocaleDateString('ru-RU')} 15:00`
     console.log(`[Движение] Запуск отчета за ${prettyDate}`)
     const movements = await Movement.findAll({
         where: {
             createdAt: {
-                [Op.gte]: new Date(`${today}T00:00:00`),
-                [Op.lt]: new Date(`${today}T23:59:59`)
+                [Op.gte]: start,
+                [Op.lt]: end
             },
         },
         include: [
