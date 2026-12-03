@@ -446,15 +446,19 @@ app.get('/api/tests', async (req, res) => {
 
 const cleanOldFiles = async () => {
     const dir = path.join('/home/abogdanov/Mobile_Storekeeper/generated')
-    if (!fs.existsSync(dir)) return
-    const files = await fs.promises.readdir(dir)
+    try {
+        await fs.access(dir)
+    } catch (error) {
+        return
+    }
+    const files = await fs.readdir(dir)
     const now = Date.now()
     const maxAge = 24*60*60*1000
     for (const file of files) {
         const filePath = path.join(dir, file)
-        const stats = await fs.promises.stat(filePath)
+        const stats = await fs.stat(filePath)
         if (now - stats.mtimeMs > maxAge) {
-            await fs.promises.unlink(filePath)
+            await fs.unlink(filePath)
         }
     }
 }
