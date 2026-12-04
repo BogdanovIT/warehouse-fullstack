@@ -13,6 +13,7 @@ export const generateAndSendMovementReports = async () => {
     start.setDate(start.getDate() - 1)
 
     const prettyDate = `${start.toLocaleDateString('ru-RU')} 15:00 - ${end.toLocaleDateString('ru-RU')} 15:00`
+    const safeDate = prettyDate.replace(/:/g, '-')
     console.log(`[Движение] Запуск отчета за ${prettyDate}`)
     const movements = await Movement.findAll({
         where: {
@@ -48,7 +49,7 @@ export const generateAndSendMovementReports = async () => {
                 allEmails.join(', '),
                 `Движение запчастей по ${dept} за ${prettyDate}`,
                 `Отчет по движению запчастей за ${prettyDate}.`,
-                [{ filename: `Движение_${dept}_${prettyDate}.xlsx`, content: excel}]
+                [{ filename: `Движение_${dept}_${safeDate}.xlsx`, content: excel}]
             )
             console.log(`[Движение] Отчт отправлен (${dept}): ${allEmails.join(', ')}`)
         } catch (error) {
