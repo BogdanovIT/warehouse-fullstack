@@ -48,7 +48,7 @@ export const generateAndSendMovementReports = async () => {
                 allEmails.join(', '),
                 `Движение запчастей по ${dept} за ${prettyDate}`,
                 `Отчет по движению запчастей за ${prettyDate}.`,
-                [{ filename: `Движение_${dept}_${today}.xlsx`, content: excel}]
+                [{ filename: `Движение_${dept}_${prettyDate}.xlsx`, content: excel}]
             )
             console.log(`[Движение] Отчт отправлен (${dept}): ${allEmails.join(', ')}`)
         } catch (error) {
